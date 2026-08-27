@@ -1,0 +1,609 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+>
+
+<title>LIVE YOUR WEBSITE</title>
+
+<style>
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    background: #000;
+  }
+
+  body {
+    overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+
+  /* ==============================
+     FIXED BACKGROUND VIDEO
+  ============================== */
+
+  .video {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    z-index: 0;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .video video {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+    object-position: center;
+  }
+
+
+  /* ==============================
+     BLACK OVERLAY
+  ============================== */
+
+  .black {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    background: #000;
+
+    z-index: 1;
+  }
+
+
+  /* ==============================
+     HERO
+  ============================== */
+
+  .hero {
+    position: relative;
+
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 2;
+  }
+
+
+  /* ==============================
+     TEXT CONTAINER
+  ============================== */
+
+  .headline {
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    line-height: 0.82;
+
+    padding: 0 3vw;
+  }
+
+
+  /* ==============================
+     LIVE YOUR
+  ============================== */
+
+  .top-line {
+    color: #fff;
+
+    font-size: clamp(
+      9rem,
+      11vw,
+      12rem
+    );
+
+    font-weight: 900;
+
+    letter-spacing: -0.075em;
+
+    white-space: nowrap;
+  }
+
+
+  /* ==============================
+     WEBSITE
+  ============================== */
+
+  .website {
+    position: relative;
+
+    width: 100%;
+
+    margin-top: 0.02em;
+
+    height: clamp(
+      3rem,
+      10.5vw,
+      11.5rem
+    );
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+  }
+
+  #websiteCanvas {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+  }
+
+
+  /* ==============================
+     MOBILE
+  ============================== */
+
+  @media (max-width: 700px) {
+
+    .headline {
+      padding: 0 1vw;
+    }
+
+    .top-line {
+      font-size: 11vw;
+    }
+
+    .website {
+      height: 10.5vw;
+    }
+
+  }
+
+
+  /* ==============================
+     SMALL PHONES
+  ============================== */
+
+  @media (max-width: 400px) {
+
+    .top-line {
+      font-size: 10.5vw;
+    }
+
+    .website {
+      height: 10vw;
+    }
+
+  }
+
+
+  /* ==============================
+     LANDSCAPE PHONES
+  ============================== */
+
+  @media (orientation: landscape) and (max-height: 600px) {
+
+    .top-line {
+      font-size: 11vh;
+    }
+
+    .website {
+      height: 10vh;
+    }
+
+  }
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     BACKGROUND VIDEO
+================================= -->
+
+<div class="video">
+
+  <video
+    id="video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+
+    <source
+      src="C:\Users\chrome\Desktop\MyWebsite\videos\neon-infinity-tunnel-live-wallpaper-wallsflow-com.mp4"
+      type="video/mp4"
+    >
+
+  </video>
+
+</div>
+
+
+<!-- =================================
+     BLACK SCREEN
+================================= -->
+
+<div class="black"></div>
+
+
+<!-- =================================
+     HERO
+================================= -->
+
+<main class="hero">
+
+  <div class="headline">
+
+
+    <!-- ==============================
+         LINE 1
+    ============================== -->
+
+    <div class="top-line">
+      LIVE&nbsp;YOUR
+    </div>
+
+
+    <!-- ==============================
+         LINE 2
+    ============================== -->
+
+    <div class="website">
+
+      <canvas id="websiteCanvas"></canvas>
+
+    </div>
+
+
+  </div>
+
+</main>
+
+
+<script>
+
+  const video =
+    document.getElementById("video");
+
+  const canvas =
+    document.getElementById("websiteCanvas");
+
+  const website =
+    document.querySelector(".website");
+
+  const topLine =
+    document.querySelector(".top-line");
+
+  const ctx =
+    canvas.getContext("2d");
+
+
+  /* ==============================
+     RESIZE CANVAS
+  ============================== */
+
+  function resizeCanvas() {
+
+    const rect =
+      website.getBoundingClientRect();
+
+    const ratio =
+      Math.min(
+        window.devicePixelRatio || 1,
+        2
+      );
+
+    canvas.width =
+      Math.max(
+        1,
+        Math.round(rect.width * ratio)
+      );
+
+    canvas.height =
+      Math.max(
+        1,
+        Math.round(rect.height * ratio)
+      );
+
+    ctx.setTransform(
+      ratio,
+      0,
+      0,
+      ratio,
+      0,
+      0
+    );
+
+  }
+
+
+  /* ==============================
+     DRAW VIDEO INSIDE WEBSITE
+  ============================== */
+
+  function drawWebsite() {
+
+    if (
+      video.readyState < 2 ||
+      website.offsetWidth === 0 ||
+      website.offsetHeight === 0
+    ) {
+
+      requestAnimationFrame(drawWebsite);
+
+      return;
+    }
+
+
+    const width =
+      website.clientWidth;
+
+    const height =
+      website.clientHeight;
+
+
+    ctx.clearRect(
+      0,
+      0,
+      width,
+      height
+    );
+
+
+    /* ------------------------------
+       VIDEO COVER CALCULATION
+    ------------------------------ */
+
+    const videoRatio =
+      video.videoWidth /
+      video.videoHeight;
+
+    const canvasRatio =
+      width / height;
+
+    let drawWidth;
+    let drawHeight;
+    let offsetX;
+    let offsetY;
+
+
+    if (videoRatio > canvasRatio) {
+
+      drawHeight = height;
+
+      drawWidth =
+        height * videoRatio;
+
+      offsetX =
+        (width - drawWidth) / 2;
+
+      offsetY = 0;
+
+    } else {
+
+      drawWidth = width;
+
+      drawHeight =
+        width / videoRatio;
+
+      offsetX = 0;
+
+      offsetY =
+        (height - drawHeight) / 2;
+
+    }
+
+
+    /* ------------------------------
+       DRAW VIDEO
+    ------------------------------ */
+
+    ctx.save();
+
+    ctx.drawImage(
+      video,
+      offsetX,
+      offsetY,
+      drawWidth,
+      drawHeight
+    );
+
+
+    /* ------------------------------
+       CREATE WEBSITE MASK
+    ------------------------------ */
+
+    ctx.globalCompositeOperation =
+      "destination-in";
+
+
+    const styles =
+      window.getComputedStyle(
+        topLine
+      );
+
+
+    const fontSize =
+      parseFloat(
+        styles.fontSize
+      );
+
+
+    const fontWeight =
+      styles.fontWeight;
+
+
+    const fontFamily =
+      styles.fontFamily;
+
+
+    ctx.font =
+      `${fontWeight} ${fontSize}px ${fontFamily}`;
+
+    ctx.textAlign = "center";
+
+    ctx.textBaseline = "middle";
+
+    ctx.fillStyle = "#fff";
+
+
+    /*
+      WEBSITE is intentionally drawn
+      on its own line.
+    */
+
+    ctx.fillText(
+      "WEBSITE",
+      width / 2,
+      height / 2
+    );
+
+
+    ctx.restore();
+
+
+    requestAnimationFrame(
+      drawWebsite
+    );
+
+  }
+
+
+  /* ==============================
+     START VIDEO
+  ============================== */
+
+  async function startVideo() {
+
+    video.muted = true;
+
+    try {
+
+      await video.play();
+
+    } catch (error) {
+
+      /* Browser may wait for interaction */
+
+    }
+
+    resizeCanvas();
+
+    drawWebsite();
+
+  }
+
+
+  /* ==============================
+     RESIZE
+  ============================== */
+
+  window.addEventListener(
+    "resize",
+    resizeCanvas
+  );
+
+
+  window.addEventListener(
+    "orientationchange",
+    resizeCanvas
+  );
+
+
+  /* ==============================
+     MOBILE AUTOPLAY
+  ============================== */
+
+  document.addEventListener(
+    "touchstart",
+    () => {
+
+      video.play().catch(() => {});
+
+    },
+    {
+      once: true,
+      passive: true
+    }
+  );
+
+
+  document.addEventListener(
+    "click",
+    () => {
+
+      video.play().catch(() => {});
+
+    },
+    {
+      once: true
+    }
+  );
+
+
+  /* ==============================
+     INITIALIZE
+  ============================== */
+
+  video.addEventListener(
+    "loadedmetadata",
+    () => {
+
+      resizeCanvas();
+
+      startVideo();
+
+    }
+  );
+
+
+  if (video.readyState >= 1) {
+
+    resizeCanvas();
+
+    startVideo();
+
+  }
+
+</script>
+
+</body>
+</html>
+```
